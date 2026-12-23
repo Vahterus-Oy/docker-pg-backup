@@ -7,3 +7,5 @@ bucket_location = $S3_REGION
 use_https = $S3_USE_HTTPS
 signature_v2 = False
 guess_mime_type = False
+# Do not store the job's user, group and file mode with every object
+preserve_attrs = False

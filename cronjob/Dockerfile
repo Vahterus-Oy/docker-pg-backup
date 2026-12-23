@@ -10,7 +10,8 @@ RUN set -eux; \
 	apt-get install -y --no-install-recommends "postgresql-client-${POSTGRES_MAJOR_VERSION}" s3cmd; \
 	apt-get purge -y --auto-remove postgresql-common; \
 	rm -rf /var/lib/apt/lists/* /var/cache/apt/* /var/log/*; \
-	useradd --system --uid 10001 --user-group --no-create-home --home-dir /work --shell /usr/sbin/nologin backup-job; \
+	groupadd --gid 10001 backup-job; \
+	useradd --uid 10001 --gid 10001 --no-create-home --home-dir /work --shell /usr/sbin/nologin backup-job; \
 	install -d -o 10001 -g 10001 -m 0700 /work; \
 	find / -xdev -perm /6000 -type f -exec chmod a-s {} +
 

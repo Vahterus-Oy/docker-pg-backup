@@ -66,6 +66,7 @@ check "app is stored under the old name pattern" grep -qE "backups/$(date -u +%Y
 check "a database name with capitals and a space works" grep -q 'test_Mixed-Case db\.' <<<"$objects"
 check "globals.sql is stored" grep -q 'backups/globals.sql' <<<"$objects"
 check "postgres and templates are left out" bash -c '! grep -qE "test_(postgres|template)" <<<"$1"' _ "$objects"
+check "the log has no warnings" bash -c '! grep -qi warning <<<"$1"' _ "$out"
 check "the log holds no password or key" bash -c '! grep -qF -e "$2" -e "$3" <<<"$1"' _ "$out" "$PG_PASSWORD" "$S3_SECRET"
 check "nothing is left in the work folder" test -z "$(docker run --rm -v "$ID-work:/work" --entrypoint ls "$IMAGE" -A /work)"
 
