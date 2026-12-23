@@ -1,0 +1,9 @@
+[default]
+# $NAME is read from the environment by s3cmd itself. The access keys are not
+# listed: s3cmd takes AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY from there.
+host_base = $S3_ENDPOINT
+host_bucket = $S3_ENDPOINT
+bucket_location = $S3_REGION
+use_https = $S3_USE_HTTPS
+signature_v2 = False
+guess_mime_type = False
